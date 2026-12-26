@@ -157,6 +157,43 @@ tbody tr:last-child td { border-bottom: 0; }
 .assistant-input input { min-width: 0; flex: 1; height: 36px; border: 0; outline: 0; padding: 0 8px; }
 .assistant-input button { width: 36px; height: 36px; border: 0; border-radius: 8px; background: #7957f5; color: #fff; font-size: 16px; }
 
+.nora-shell {
+  min-height: 100vh; max-width: 520px; margin: 0 auto; background: #17151b;
+  color: #fff; display: grid; grid-template-rows: 72px minmax(310px, 48vh) 1fr;
+  overflow: hidden;
+}
+.nora-topbar {
+  position: relative; z-index: 4; display: grid; grid-template-columns: 44px 1fr 44px;
+  align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nora-back, .nora-menu { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; background: rgba(255,255,255,.05); color: #fff; }
+.nora-back { font-size: 30px; line-height: 30px; }.nora-menu { justify-self: end; font-size: 9px; letter-spacing: 1px; }
+.nora-profile { display: flex; justify-content: center; align-items: center; gap: 9px; }
+.nora-profile > div { display: grid; }.nora-profile strong { font-size: 14px; }.nora-profile span span, .nora-profile div span { color: #aaa4b0; font-size: 10px; }
+.nora-profile i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #65b78a; margin-right: 4px; }
+.nora-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #c99d8c; color: #3f2923; border: 2px solid #e4c4b7; font-weight: 800; }
+.nora-portrait { position: relative; overflow: hidden; display: grid; place-items: end center; background: radial-gradient(circle at 50% 55%, #7d6459 0, #44383a 32%, #211f25 62%, #17151b 100%); }
+.nora-aura { position: absolute; width: 260px; height: 260px; border: 1px solid rgba(231,194,178,.14); border-radius: 50%; bottom: 18px; box-shadow: 0 0 80px rgba(211,158,132,.12); }
+.nora-figure { position: relative; z-index: 2; width: 240px; height: 330px; }
+.nora-hair { position: absolute; z-index: 1; width: 170px; height: 190px; left: 35px; top: 22px; border-radius: 48% 48% 42% 42%; background: linear-gradient(135deg, #251915 0 40%, #4b3027 65%, #1d1715 100%); box-shadow: 12px 10px 18px rgba(0,0,0,.18); }
+.nora-face { position: absolute; z-index: 3; width: 126px; height: 155px; left: 57px; top: 38px; border-radius: 48% 48% 52% 52%; background: linear-gradient(145deg, #dba993, #bd816d); box-shadow: inset -10px -6px 20px rgba(118,67,55,.15); }
+.nora-eye { position: absolute; top: 68px; width: 12px; height: 5px; border-radius: 50%; background: #352a28; }.nora-eye.left { left: 31px; }.nora-eye.right { right: 31px; }
+.nora-mouth { position: absolute; width: 27px; height: 8px; left: 50%; bottom: 27px; transform: translateX(-50%) rotate(-2deg); border-bottom: 3px solid #8d4f58; border-radius: 50%; }
+.nora-neck { position: absolute; z-index: 2; width: 62px; height: 72px; left: 89px; top: 160px; background: #c58d79; }
+.nora-dress { position: absolute; z-index: 2; width: 206px; height: 160px; left: 17px; bottom: -38px; border-radius: 48% 48% 12px 12px; background: linear-gradient(145deg, #7d5a70, #3f2e43); border-top: 2px solid #b497a5; }
+.nora-dress span { position: absolute; left: 50%; top: 18px; width: 1px; height: 110px; background: rgba(255,255,255,.12); }
+.nora-badge { position: absolute; z-index: 5; right: 14px; bottom: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(18,17,20,.72); backdrop-filter: blur(8px); padding: 7px 10px; color: #ddd6df; font-size: 10px; }
+.nora-conversation { position: relative; z-index: 5; min-height: 0; background: #17151b; border-top: 1px solid rgba(255,255,255,.06); display: grid; grid-template-rows: auto 1fr auto; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+.nora-mood { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.nora-mood button { height: 38px; border: 1px solid rgba(255,255,255,.09); border-radius: 9px; background: rgba(255,255,255,.04); color: #aaa5ae; font-size: 11px; }
+.nora-mood button.active { border-color: #a98ba1; background: #d4b1c2; color: #30212a; font-weight: 700; }
+.nora-messages { min-height: 70px; max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; justify-content: end; gap: 7px; padding: 12px 0 8px; }
+.nora-message-bubble, .nora-message { max-width: 84%; border-radius: 14px; padding: 9px 11px; font-size: 12px; line-height: 1.35; }
+.nora-message-bubble, .nora-message.nora { align-self: flex-start; background: #29252d; color: #ede8ef; border-bottom-left-radius: 4px; }
+.nora-message.user { align-self: flex-end; background: #d2afbe; color: #31212a; border-bottom-right-radius: 4px; }
+.nora-compose { height: 52px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: #211e24; display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; padding: 6px; }
+.nora-compose button { width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: #aaa5ae; font-size: 20px; }.nora-compose input { min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; padding: 0 7px; }.nora-compose input::placeholder { color: #77717b; }.nora-compose .nora-send { background: #d2afbe; color: #31212a; font-size: 16px; }
+
 @media (max-width: 1100px) {
   .app-shell { grid-template-columns: 82px minmax(0, 1fr); }
   .sidebar { padding-left: 12px; padding-right: 12px; align-items: center; }

@@ -38,6 +38,109 @@ function Icon({ name }) {
   return <span className="icon" aria-hidden="true">{icons[name]}</span>
 }
 
+function NoraCharacter() {
+  const [activeMode, setActiveMode] = useState('Encontro')
+  const [message, setMessage] = useState('')
+  const [messages, setMessages] = useState([
+    { from: 'nora', text: 'Olá, eu sou a Nora. Conta-me o que está passando pela sua cabeça hoje.' },
+  ])
+
+  const handleSend = (event) => {
+    event.preventDefault()
+    const text = message.trim()
+    if (!text) return
+
+    const lower = text.toLowerCase()
+    let reply
+    if (lower.includes('nome') || lower.includes('quem')) {
+      reply = 'Meu nome é Nora. Sou uma acompanhante virtual inteligente: curiosa, elegante e cheia de personalidade.'
+    } else if (lower.includes('plan') || lower.includes('dia')) {
+      reply = 'Que tal conversarmos primeiro sobre o seu dia? Depois eu posso sugerir algo leve e especial para mudar o clima.'
+    } else if (lower.includes('sensual') || lower.includes('linda')) {
+      reply = 'Obrigado pelo elogio. Gosto de misturar charme, confiança e leveza. Sempre com elegância.'
+    } else {
+      reply = 'Interessante. Você tem uma voz própria, e eu gosto disso. Quer aprofundar esse assunto comigo?'
+    }
+
+    setMessages((current) => [
+      ...current,
+      { from: 'user', text },
+      { from: 'nora', text: reply },
+    ])
+    setMessage('')
+  }
+
+  const quickReplies = {
+    Encontro: 'Vamos conversar como um encontro leve e sofisticado.',
+    Motivação: 'Hoje você merece começar com calma, confiança e uma meta possível.',
+    Confiança: 'Permita-se ocupar espaço. Sua voz importa e sua presença tem valor.',
+  }
+
+  return (
+    <main className="nora-shell">
+      <header className="nora-topbar">
+        <button className="nora-back" onClick={() => { window.location.href = '/' }} aria-label="Voltar">‹</button>
+        <div className="nora-profile">
+          <span className="nora-avatar">N</span>
+          <div>
+            <strong>Nora</strong>
+            <span><i /> Online</span>
+          </div>
+        </div>
+        <button className="nora-menu" aria-label="Mais opções">•••</button>
+      </header>
+
+      <section className="nora-portrait" aria-label="Retrato da personagem Nora">
+        <div className="nora-aura" />
+        <div className="nora-figure">
+          <div className="nora-hair" />
+          <div className="nora-face">
+            <span className="nora-eye left" />
+            <span className="nora-eye right" />
+            <span className="nora-mouth" />
+          </div>
+          <div className="nora-neck" />
+          <div className="nora-dress"><span /></div>
+        </div>
+        <div className="nora-badge">29 anos</div>
+      </section>
+
+      <section className="nora-conversation">
+        <div className="nora-mood">
+          {['Encontro', 'Motivação', 'Confiança'].map((mode) => (
+            <button
+              className={activeMode === mode ? 'active' : ''}
+              onClick={() => setActiveMode(mode)}
+              key={mode}
+            >
+              {mode}
+            </button>
+          ))}
+        </div>
+
+        <div className="nora-messages" aria-live="polite">
+          <div className="nora-message-bubble">{quickReplies[activeMode]}</div>
+          {messages.slice(-3).map((item, index) => (
+            <div className={`nora-message ${item.from}`} key={`${item.text}-${index}`}>
+              {item.text}
+            </div>
+          ))}
+        </div>
+
+        <form className="nora-compose" onSubmit={handleSend}>
+          <button type="button" aria-label="Adicionar">+</button>
+          <input
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder="Fale com Nora..."
+          />
+          <button className="nora-send" type="submit" aria-label="Enviar">↑</button>
+        </form>
+      </section>
+    </main>
+  )
+}
+
 function App() {
   const [activeNav, setActiveNav] = useState('Visão geral')
   const [period, setPeriod] = useState('Este ano')
@@ -172,8 +275,8 @@ function App() {
             <p>Seu assistente</p>
             <strong>{assistantReply}</strong>
           </div>
-          <button className="smart-open" onClick={() => setAssistantOpen((open) => !open)} aria-label="Abrir assistente">
-            {assistantOpen ? '×' : 'Abrir'}
+          <button className="smart-open" onClick={() => { window.location.href = '/#nora' }} aria-label="Abrir Nora">
+            Abrir
           </button>
         </section>
 
@@ -320,4 +423,6 @@ function App() {
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+const isNoraRoute = window.location.hash.toLowerCase() === '#nora'
+
+createRoot(document.getElementById('root')).render(isNoraRoute ? <NoraCharacter /> : <App />)
